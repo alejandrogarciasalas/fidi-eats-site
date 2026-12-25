@@ -68,18 +68,19 @@ form .c{display:flex;align-items:center;gap:10px;height:44px}form input[type=che
 <style>
 #list{list-style:none;margin:0;padding:0}
 #list li{border-bottom:1px solid var(--line)}
-summary{display:grid;grid-template-columns:92px minmax(0,1fr) 300px;gap:4px 20px;padding:16px 0;cursor:pointer;align-items:center;list-style:none}
+summary{display:grid;grid-template-columns:92px 84px minmax(0,1fr) 300px;gap:4px 20px;padding:16px 0;cursor:pointer;align-items:center;list-style:none}
 summary::-webkit-details-marker{display:none}
 .k{font-size:34px;font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.k small{display:block;font-size:13px;font-weight:500;letter-spacing:0;color:var(--soft)}
 summary h3{font-size:18px;line-height:1.25}.s{color:var(--soft);font-size:15px}
 .m{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-variant-numeric:tabular-nums}.m div{font-weight:600}.m small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
 .mix{grid-column:1/-1;display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px}.mix i{display:block}
+.th{width:84px;height:84px;border-radius:12px;object-fit:cover;background:var(--field)}.nt .th{visibility:hidden}.big{width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin-bottom:12px}#draw .ph{width:calc(100% + 36px);height:150px;object-fit:cover;margin:-16px -18px 10px;border-radius:14px 14px 0 0}
 .tag{color:var(--leaf);font-weight:600}
 .d{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px 32px;background:var(--field);border-radius:14px;padding:20px;margin-bottom:18px}
 .d h4{margin:0 0 4px;font-size:15px}.d p{margin-bottom:10px}.d ul{margin:0;padding-left:18px}.d .warn{font-weight:600}
 .d .chips a{display:inline-flex;align-items:center;text-decoration:none}
 footer{padding-block:32px 56px;color:var(--soft);max-width:75ch}footer p+p{margin-top:10px}
-@media(max-width:760px){summary{grid-template-columns:80px minmax(0,1fr);align-items:start}.m{grid-column:1/-1}}
+@media(max-width:760px){summary{grid-template-columns:76px minmax(0,1fr) 72px;align-items:start}.th{width:72px;height:72px;grid-column:3;grid-row:1}.nt .th{display:none}.m{grid-column:1/-1}}
 </style>
 <ul id="list">
 <li>DD-39: <b>230 kcal</b>, Goop Kitchen, Winter Squash &#38; Chicken Soup. Protein 13 g. Order: Winter Squash &#38; Chicken Soup &#62; standard. No add-ons. <a href="https://www.doordash.com/store/goop-kitchen-san-francisco-37827153/">DoorDash</a></li>
@@ -244,10 +245,11 @@ const off=restaurants.filter(r=>!r.active); $('off').textContent=(off.length?'Pa
 
 function mix(m){if(m.protein_g==null||m.carbs_g==null||m.fat_g==null)return'';const p=4*m.protein_g,c=4*m.carbs_g,t=9*m.fat_g,s=p+c+t;if(!s)return'';
   const w=x=>(100*x/s).toFixed(1);return `<div class="mix" role="img" aria-label="Calories: ${Math.round(w(p))}% protein, ${Math.round(w(c))}% carbs, ${Math.round(w(t))}% fat"><i style="width:${w(p)}%;background:var(--leaf)"></i><i style="width:${w(c)}%;background:var(--carb)"></i><i style="width:${w(t)}%;background:var(--fat)"></i></div>`}
-const row=m=>`<li id="m-${esc(m.id)}"><details><summary><div class="k">${n(m.kcal)}<small>kcal</small></div><div><h3>${esc(m.name)}</h3><div class="s">${esc(m.restaurant)}${m.price_usd!=null?' · $'+m.price_usd.toFixed(2):''}${m.miles!=null?' · '+m.miles+' mi':''}${m.tier==='match'?' · <span class="tag">Blueprint match</span>':''}${m.options_confirmed?'':' · options unconfirmed'}</div></div>
+const pic=(m,c)=>m.photo?`<img class="${c}" src="${safe(m.photo.url)}" alt="${esc(m.name)}" loading="lazy" referrerpolicy="no-referrer">`:'';
+const row=m=>`<li id="m-${esc(m.id)}"${m.photo?'':' class="nt"'}><details><summary><div class="k">${n(m.kcal)}<small>kcal</small></div>${pic(m,'th')||'<span class="th"></span>'}<div><h3>${esc(m.name)}</h3><div class="s">${esc(m.restaurant)}${m.price_usd!=null?' · $'+m.price_usd.toFixed(2):''}${m.miles!=null?' · '+m.miles+' mi':''}${m.tier==='match'?' · <span class="tag">Blueprint match</span>':''}${m.options_confirmed?'':' · options unconfirmed'}</div></div>
 <div class="m"><div>${n(m.protein_g,' g')}<small>Protein</small></div><div>${n(m.carbs_g,' g')}<small>Carbs</small></div><div>${n(m.fat_g,' g')}<small>Fat</small></div><div>${n(m.fiber_g,' g')}<small>Fiber</small></div>${mix(m)}</div></summary>
 <div class="d"><div><h4>Order exactly this</h4><p>${esc(m.dd_build)}</p>${m.options_confirmed?'':`<p class="warn">Check each option on DoorDash first. ${esc(m.options_note)}</p>`}<div class="chips"><a class="b" href="${safe(m.doordash_url)}" target="_blank" rel="noopener">Open on DoorDash</a><button class="b" type="button" data-copy="${esc(m.id)}">Copy order</button></div></div>
-<div><h4>Why it's here</h4><p>${esc(m.fits)}${m.short?' '+esc(m.short):''}</p><p>Sodium ${n(m.sodium_mg,' mg')}, sugar ${n(m.sugar_g,' g')}, saturated fat ${n(m.sat_fat_g,' g')}.</p>${m.hours?`<p>${esc(m.store)}. ${esc(m.hours)}</p>`:`<p>${esc(m.store)}</p>`}</div>
+<div><h4>Why it's here</h4>${m.photo?`<p class="s">${esc(m.photo.note||'')} <a href="${safe(m.photo.source)}" target="_blank" rel="noopener">Photo source</a></p>`:''}<p>${esc(m.fits)}${m.short?' '+esc(m.short):''}</p><p>Sodium ${n(m.sodium_mg,' mg')}, sugar ${n(m.sugar_g,' g')}, saturated fat ${n(m.sat_fat_g,' g')}.</p>${m.hours?`<p>${esc(m.store)}. ${esc(m.hours)}</p>`:`<p>${esc(m.store)}</p>`}</div>
 <div><h4>${m.evidence==='component-calc'?'Added up from published parts':'Published for this dish'}</h4>${m.parts?`<ul>${m.parts.map(p=>`<li>${p.qty!==1?p.qty+' × ':''}${esc(p.name)}${p.serving?', '+esc(p.serving):''}: ${n(p.kcal)} kcal</li>`).join('')}</ul>`:''}<p>${m.sources.map(s=>`<a href="${safe(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a> (read ${esc(s.checked)})`).join('<br>')}</p>${m.notes?`<p class="s">${esc(m.notes)}</p>`:''}</div></div></details></li>`;
 
 function show(){
@@ -257,7 +259,7 @@ function show(){
   $('list').innerHTML=out.map(row).join('')||'<li style="padding:24px 0">Nothing fits all of these. Loosen a number or press Reset.</li>';
   $('url').textContent=Object.keys(f).length?'?'+decodeURIComponent(new URLSearchParams(f)):'';
   const {pick,limit,...g}=f;const d=apply(meals,{...g,pick:3,seed:seed()});
-  $('draw').innerHTML=d.map(m=>`<a href="#m-${esc(m.id)}" data-go="${esc(m.id)}"><b>${n(m.kcal)} <small>kcal${m.protein_g!=null?', '+n(m.protein_g,' g protein'):''}</small></b><strong>${esc(m.name)}</strong><span>${esc(m.restaurant)}</span></a>`).join('');
+  $('draw').innerHTML=d.map(m=>`<a href="#m-${esc(m.id)}" data-go="${esc(m.id)}">${pic(m,'ph')}<b>${n(m.kcal)} <small>kcal${m.protein_g!=null?', '+n(m.protein_g,' g protein'):''}</small></b><strong>${esc(m.name)}</strong><span>${esc(m.restaurant)}</span></a>`).join('');
 }
 function save(){const qs=new URLSearchParams(f).toString(),h=toHash(f);
   try{if(hashOnly){if(h)location.hash=h;else history.replaceState(null,'','#')}else history.replaceState(null,'',location.pathname+(qs?'?'+qs:''))}catch{} show()}
@@ -271,6 +273,7 @@ $('copy').onclick=e=>copy(e.target,'?'+decodeURIComponent(new URLSearchParams(f)
 document.addEventListener('click',e=>{const c=e.target.closest('[data-copy]'),g=e.target.closest('[data-go]');
   if(c){const m=meals.find(m=>m.id===c.dataset.copy);copy(c,`${m.restaurant} (${m.doordash_url})\n${m.dd_build}\n${m.kcal} kcal`)}
   if(g){e.preventDefault();const li=$('m-'+g.dataset.go);if(li){li.querySelector('details').open=true;li.scrollIntoView({block:'center'})}}});
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG')return;i.closest('li')?.classList.add('nt');i.classList.contains('ph')?i.remove():i.removeAttribute('src')},true);
 addEventListener('hashchange',()=>{if(location.hash.slice(1)===toHash(f))return;f=fromHash(location.hash);show()});
 show();
 </script>

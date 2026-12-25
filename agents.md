@@ -19,4 +19,5 @@ If you can run JavaScript, the home page takes filters in the URL, for example `
 5. Vary restaurant, protein and cuisine from recent orders. Do not repeat a meal within 10 orders.
 6. Check that the store is open and delivering, and that this meal has not already been ordered.
 7. After ordering, report the meal ID, restaurant, date and the listed calories.
-8. Calorie caps, schedule, approval and payment rules come from the person you work for, not from this site.
+8. If the person gives a price limit, listed prices are menu prices only. Check the cart total with tax, fees and tip before ordering, and choose another meal if it is over. If no price is listed, check it on DoorDash.
+9. Calorie caps, schedule, approval and payment rules come from the person you work for, not from this site.

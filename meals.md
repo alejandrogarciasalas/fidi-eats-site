@@ -41,6 +41,9 @@ Last checked 2026-12-25. A dash means not published. Never fill it in. Pick an I
 | MX-41 | 511 | 33 | 7 | 39 | – | – | 16 | lunch/dinner | pork | yes | Souvla: Pork Salad | [open](restaurants/souvla.md) |
 | BF-02 | 515 | 22 | 19 | 37 | 7 | 718 | 10.55 | lunch/dinner | pork | no | Ben's Fast Food: Pork Shoulder Garden Bowl, Smoky Chipotle sauce | [open](restaurants/bens-fast-food.md) |
 | P-01 | 516 | 40 | 8 | 36 | – | – | 17 | lunch/dinner | chicken | yes | Souvla: Chicken Salad | [open](restaurants/souvla.md) |
+| BOU-03 | 520 | – | – | – | – | – | 18.65 | lunch/dinner | chicken | yes | Boudin Bakery: Asian Citrus Chicken Salad | [open](restaurants/boudin-bakery.md) |
+| TCF-03 | 520 | 31 | 67 | 15 | 13 | 1010 | 21.95 | lunch/dinner | seafood | yes | The Cheesecake Factory: SkinnyLicious Shrimp Soft Tacos | [open](restaurants/the-cheesecake-factory.md) |
+| TCF-04 | 520 | 32 | 64 | 16 | 13 | 1050 | 18.95 | lunch/dinner | chicken | yes | The Cheesecake Factory: SkinnyLicious Chicken Soft Tacos | [open](restaurants/the-cheesecake-factory.md) |
 | LEAD-05 | 525 | 41 | 40 | 26 | 15 | 990 | 19.95 | lunch/dinner | chicken | yes | MIXT: Mandarin Salad with grilled chicken | [open](restaurants/mixt.md) |
 | LC-26 | 530 | 28 | 60 | 19 | 2 | 1470 | 19.88 | lunch/dinner | chicken | no | Proper Food: Coconut Curry Chicken | [open](restaurants/proper-food.md) |
 | LC-27 | 530 | 41 | 35 | 33.5 | 6 | 1340 | 20.4 | lunch | chicken | no | Proper Food: Chinese Chicken Salad | [open](restaurants/proper-food.md) |
@@ -63,10 +66,13 @@ Last checked 2026-12-25. A dash means not published. Never fill it in. Pick an I
 | DD-31 | 573 | 52 | 56 | 15 | 4.3 | 302 | 16 | lunch/dinner | chicken | yes | Kitava: Paprika Chicken Protein Plate | [open](restaurants/kitava.md) |
 | MXT-03 | 575 | 24 | 55 | 32.5 | 9 | 1395 | 19.95 | lunch/dinner | plant | yes | MIXT: Soba Salad with tofu | [open](restaurants/mixt.md) |
 | SG-03 | 580 | 37 | 30 | 35 | 8 | 1935 | 20.75 | lunch/dinner | chicken | yes | Sweetgreen: Buffalo Chicken | [open](restaurants/sweetgreen.md) |
+| SBD-01 | 581 | 40 | 43 | 30 | 10 | 853 | 16.97 | lunch/dinner | chicken | yes | Starbird Chicken: Chicken Chop Salad, grilled chicken, no dressing | [open](restaurants/starbird-chicken.md) |
 | AS-37 | 585 | 31 | 61 | 26.5 | 7 | 1150 | – | lunch | seafood | no | Pokeworks: Build Your Own Regular: brown rice + salmon + ponzu | [open](restaurants/pokeworks.md) |
 | MXT-01 | 585 | 23 | 45 | 37 | 18 | 1280 | 19.95 | lunch/dinner | plant | yes | MIXT: Mandarin Salad with tofu (vegan) | [open](restaurants/mixt.md) |
 | BF-01 | 590 | 24 | 40 | 35 | 8 | 728 | 10.35 | lunch/dinner | chicken | no | Ben's Fast Food: Chicken Mixed Bowl, Rosemary Balsamic sauce | [open](restaurants/bens-fast-food.md) |
 | BPN-28 | 590 | 32 | 47 | 30 | 3 | 1490 | 21.63 | lunch | seafood | no | Proper Food: Seared Lemon Pepper Tuna Salad | [open](restaurants/proper-food.md) |
+| TCF-01 | 590 | 45 | 22 | 36 | 7 | 1020 | 31.95 | lunch/dinner | seafood | yes | The Cheesecake Factory: SkinnyLicious Grilled Salmon with vegetables | [open](restaurants/the-cheesecake-factory.md) |
+| TCF-02 | 590 | 81 | 19 | 21 | 5 | 1560 | 26.95 | lunch/dinner | chicken | yes | The Cheesecake Factory: Tuscan Chicken over vegetables and farro | [open](restaurants/the-cheesecake-factory.md) |
 | KIT-05 | 596 | 20 | 55 | 36 | 20.9 | 1450.7 | – | lunch/dinner | plant | no | Kitava: Guac & Greens with Plant Protein Patty | [open](restaurants/kitava.md) |
 | TG-07 | 596 | 17 | 67 | 29 | 18 | 973 | 17.55 | lunch/dinner | plant | yes | Tender Greens: Falafel Plate: arugula + brown rice | [open](restaurants/tender-greens.md) |
 | B-09 | 600 | 15 | 56 | 35 | 14 | 665 | 9.95 | lunch/dinner | plant | no | Ben's Fast Food: Chickpea & Potato Garden Bowl, Rosemary Balsamic sauce | [open](restaurants/bens-fast-food.md) |
@@ -128,12 +134,14 @@ Last checked 2026-12-25. A dash means not published. Never fill it in. Pick an I
 | DD-38 | 775 | 28 | 66 | 42 | 10 | 1069 | 10.35 | lunch/dinner | chicken | no | Ben's Fast Food: Chicken Hearty Bowl, Smoky Chipotle sauce | [open](restaurants/bens-fast-food.md) |
 | A-10 | 790 | 38 | 30 | 58.5 | 11 | 1420 | 20.96 | lunch/dinner | chicken | yes | Mendocino Farms: The Modern Caesar + chicken | [open](restaurants/mendocino-farms.md) |
 | MX-36 | 790 | 38 | 84 | 35.5 | 8 | 2015 | 19.95 | lunch/dinner | beef | yes | MIXT: Seoul Bowl with grilled steak | [open](restaurants/mixt.md) |
+| BOU-01 | 795 | 45.5 | – | – | – | – | 18.3 | lunch/dinner | chicken | yes | Boudin Bakery: Green Goddess Chicken with Avocado | [open](restaurants/boudin-bakery.md) |
 | DD-33 | 795 | 49 | 43 | 49 | 13.13 | 1457.29 | 15.99 | lunch/dinner | chicken | yes | Kitava: Grilled Chicken Salad | [open](restaurants/kitava.md) |
 | BPN-12 | 800 | 39 | 47 | 53.5 | 15 | 1590 | 22.82 | lunch/dinner | chicken | yes | Mendocino Farms: Avocado & Quinoa Superfood Ensalada + chicken | [open](restaurants/mendocino-farms.md) |
 | MX-45 | 800 | 40 | 57 | 49 | 18 | 1800 | 20.77 | lunch/dinner | beef | yes | Mendocino Farms: Fajita Steak Salad | [open](restaurants/mendocino-farms.md) |
 | PF-01 | 800 | 29 | 49 | 62 | 10 | 1150 | 26.4 | lunch/dinner | plant | no | Proper Food: The Harvest + lemon pepper tofu | [open](restaurants/proper-food.md) |
 | MXT-09 | 805 | 39 | 62 | 50.5 | 14 | 1190 | 23.9 | lunch/dinner | seafood | yes | MIXT: Salmon, Quinoa & Roasted Vegetable Bowl | [open](restaurants/mixt.md) |
 | BPN-36 | 810 | 33 | 38 | 63 | 17 | 812 | – | lunch/dinner | chicken | no | Goop Kitchen: The Greenest Green Salad + organic chicken | [open](restaurants/goop-kitchen.md) |
+| BOU-02 | 820 | 41.6 | – | – | – | – | 18.3 | lunch/dinner | chicken | yes | Boudin Bakery: Mediterranean Chicken with Lemon Hummus | [open](restaurants/boudin-bakery.md) |
 | MXT-06 | 825 | 30 | 91 | 42 | 17 | 1075 | 19.2 | lunch/dinner | plant | yes | MIXT: Tofu, Edamame & Brown Rice Bowl | [open](restaurants/mixt.md) |
 | TG-01 | 832 | 34 | 13 | 71 | 4 | 1172 | 22.55 | lunch/dinner | seafood | yes | Tender Greens: Grilled Salmon Plate: spinach + roasted winter vegetables | [open](restaurants/tender-greens.md) |
 | TG-03 | 854 | 31 | 21 | 71 | 7 | 1246 | 22.55 | lunch/dinner | seafood | yes | Tender Greens: Grilled Sea Bass Plate: spinach + golden beets | [open](restaurants/tender-greens.md) |

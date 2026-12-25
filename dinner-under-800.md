@@ -245,6 +245,33 @@ Rules: use calories exactly as written, never estimate, order exactly as describ
 - Options confirmed on DoorDash: yes
 - Main protein: chicken. Cuisine: Mediterranean. Price seen: $17.00.
 
+## BOU-03: Asian Citrus Chicken Salad (Boudin Bakery)
+
+- Calories: 520 kcal
+- Protein – g, carbs – g, fat – g, fiber – g, sodium – mg
+- Exact order: Asian Citrus Chicken Salad > Dressing (required): "Spicy Asian Dressing"; skip every optional group
+- DoorDash: https://www.doordash.com/store/boudin-bakery-san-francisco-340456/
+- Options confirmed on DoorDash: yes
+- Main protein: chicken. Cuisine: Californian bowls & salads. Price seen: $18.65.
+
+## TCF-03: SkinnyLicious Shrimp Soft Tacos (The Cheesecake Factory)
+
+- Calories: 520 kcal
+- Protein 31 g, carbs 67 g, fat 15 g, fiber 13 g, sodium 1010 mg
+- Exact order: SkinnyLicious® Shrimp Soft Tacos (SkinnyLicious® Tacos section); leave "Make it Gluten-Free" unchecked and skip every optional group
+- DoorDash: https://www.doordash.com/store/the-cheesecake-factory-san-francisco-101041/
+- Options confirmed on DoorDash: yes
+- Main protein: seafood. Cuisine: American (SkinnyLicious menu). Price seen: $21.95.
+
+## TCF-04: SkinnyLicious Chicken Soft Tacos (The Cheesecake Factory)
+
+- Calories: 520 kcal
+- Protein 32 g, carbs 64 g, fat 16 g, fiber 13 g, sodium 1050 mg
+- Exact order: SkinnyLicious® Chicken Soft Tacos (SkinnyLicious® Tacos section); leave "Make it Gluten-Free" unchecked and skip every optional group
+- DoorDash: https://www.doordash.com/store/the-cheesecake-factory-san-francisco-101041/
+- Options confirmed on DoorDash: yes
+- Main protein: chicken. Cuisine: American (SkinnyLicious menu). Price seen: $18.95.
+
 ## LEAD-05: Mandarin Salad with grilled chicken (MIXT)
 
 - Calories: 525 kcal
@@ -416,6 +443,15 @@ Rules: use calories exactly as written, never estimate, order exactly as describ
 - Options confirmed on DoorDash: yes
 - Main protein: chicken. Cuisine: Salads & bowls. Price seen: $20.75.
 
+## SBD-01: Chicken Chop Salad, grilled chicken, no dressing (Starbird Chicken)
+
+- Calories: 581 kcal
+- Protein 40 g, carbs 43 g, fat 30 g, fiber 10 g, sodium 853 mg
+- Exact order: Chicken Chop Salad > Protein Choice (required): change the default to "Grilled Chicken Fillet" (+$1.00) > Ingredients: uncheck "Chipotle Lime Dressing", keep the other eight checked; skip every other optional group
+- DoorDash: https://www.doordash.com/store/starbird-chicken-san-francisco-568286/
+- Options confirmed on DoorDash: yes
+- Main protein: chicken. Cuisine: Salads (grilled chicken only). Price seen: $16.97.
+
 ## MXT-01: Mandarin Salad with tofu (vegan) (MIXT)
 
 - Calories: 585 kcal
@@ -433,6 +469,24 @@ Rules: use calories exactly as written, never estimate, order exactly as describ
 - DoorDash: https://www.doordash.com/en-US/store/bens-fast-food-san-francisco-951481
 - Options confirmed on DoorDash: no, check every option first
 - Main protein: chicken. Cuisine: Salads & bowls. Price seen: $10.35.
+
+## TCF-01: SkinnyLicious Grilled Salmon with vegetables (The Cheesecake Factory)
+
+- Calories: 590 kcal
+- Protein 45 g, carbs 22 g, fat 36 g, fiber 7 g, sodium 1020 mg
+- Exact order: SkinnyLicious® Grilled Salmon (SkinnyLicious® Specialties section); skip every optional group
+- DoorDash: https://www.doordash.com/store/the-cheesecake-factory-san-francisco-101041/
+- Options confirmed on DoorDash: yes
+- Main protein: seafood. Cuisine: American (SkinnyLicious menu). Price seen: $31.95.
+
+## TCF-02: Tuscan Chicken over vegetables and farro (The Cheesecake Factory)
+
+- Calories: 590 kcal
+- Protein 81 g, carbs 19 g, fat 21 g, fiber 5 g, sodium 1560 mg
+- Exact order: Tuscan Chicken (SkinnyLicious® Specialties section); skip every optional group
+- DoorDash: https://www.doordash.com/store/the-cheesecake-factory-san-francisco-101041/
+- Options confirmed on DoorDash: yes
+- Main protein: chicken. Cuisine: American (SkinnyLicious menu). Price seen: $26.95.
 
 ## KIT-05: Guac & Greens with Plant Protein Patty (Kitava)
 
@@ -901,6 +955,15 @@ Rules: use calories exactly as written, never estimate, order exactly as describ
 - DoorDash: https://www.doordash.com/store/mixt-salads-san-francisco-710900/
 - Options confirmed on DoorDash: yes
 - Main protein: beef. Cuisine: Salads & bowls. Price seen: $19.95.
+
+## BOU-01: Green Goddess Chicken with Avocado (Boudin Bakery)
+
+- Calories: 795 kcal
+- Protein 45.5 g, carbs – g, fat – g, fiber – g, sodium – mg
+- Exact order: Green Goddess Chicken with Avocado > Dressing (required): "Citrus Herb Caesar Dressing"; skip every optional group
+- DoorDash: https://www.doordash.com/store/boudin-bakery-san-francisco-340456/
+- Options confirmed on DoorDash: yes
+- Main protein: chicken. Cuisine: Californian bowls & salads. Price seen: $18.30.
 
 ## DD-33: Grilled Chicken Salad (Kitava)
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Takeout</title>
-<meta name="claude:search" content="A filterable board of DoorDash lunches and dinners in San Francisco (FiDi and the Mission) whose calories come from the restaurant's own published nutrition. Draw three varied picks, filter by calories, protein, sodium, restaurant or protein source, and copy the exact order. Beet-colored header with white rows. Also: healthy meal finder, calorie menu.">
+<meta name="claude:search" content="A filterable board of DoorDash lunches and dinners in San Francisco (FiDi and the Mission) whose calories come from the restaurant's own published nutrition. Filter by calories, protein, sodium, restaurant or protein source, and copy the exact order. Slim beet-colored header with white rows. Also: healthy meal finder, calorie menu.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap">
@@ -22,27 +22,21 @@ button,input,select{font:inherit;color:inherit}
 </head>
 <body>
 <style>
-header{background:var(--beet);color:#fff;padding-block:28px 32px}
-header h1{font-size:clamp(34px,5vw,50px);font-weight:800;line-height:1.05;letter-spacing:-.02em}
-.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
-.top p{max-width:56ch;margin-top:8px;color:#ffdbe8}
-.top .b{background:#fff;color:#8e1145;border:0}
-#draw{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:24px}
-#draw a{display:flex;flex-direction:column;gap:4px;background:#fff;color:#2a0f1e;text-decoration:none;border-radius:14px;padding:16px 18px}
-#draw b{font-size:44px;font-weight:800;line-height:1;letter-spacing:-.03em;color:#8e1145}
-#draw b small{font-size:15px;font-weight:600;letter-spacing:0}
-#draw strong{font-size:18px;line-height:1.25}#draw span{color:#72596a}
+header{background:var(--beet);color:#fff;padding-block:12px}
+.top{display:flex;gap:4px 16px;align-items:baseline}
+header h1{font-size:24px;font-weight:800;line-height:1.2;letter-spacing:-.02em}
+.top p{font-size:15px;color:#ffdbe8}
+@media(max-width:760px){header{padding-block:10px}.top p{display:none}}
 </style>
-<header><div class="w">
-  <div class="top"><div><h1>Takeout</h1><p id="lede">DoorDash lunches and dinners in FiDi and the Mission, with calories from the restaurants' own published nutrition.</p></div>
-  <button class="b" id="again" type="button">Draw three more</button></div>
-  <div id="draw" aria-live="polite"></div>
-</div></header>
+<header><div class="w top"><h1>Takeout</h1><p id="lede">Lunches and dinners on DoorDash with calories the restaurant publishes.</p></div></header>
 <style>
-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding-block:20px;align-items:end}
+form{display:grid;grid-template-columns:1fr 1fr 1fr 2fr;gap:4px 12px;padding-block:14px 0;align-items:end}
+#more{grid-column:1/-1}#more summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;cursor:pointer;color:var(--link);padding:0;list-style:revert}
+.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;align-items:end}.more .chips{grid-column:1/-1}
+@media(max-width:760px){form{grid-template-columns:repeat(3,1fr);gap:10px 8px;padding-block:12px 4px}form .q{grid-column:1/-1}form input:not([type=checkbox]),form select{padding:0 8px}.more{grid-template-columns:1fr 1fr}.more .c{grid-column:1/-1}.bar{position:sticky;top:0;z-index:2;background:var(--bg);padding-block:8px;flex-wrap:nowrap}.bar h2{font-size:18px;white-space:nowrap}#url,#copy{display:none}.bar .b{padding:0 12px;font-size:14px}}
 form label{display:grid;gap:4px;font-size:14px;font-weight:600}
 form input:not([type=checkbox]),form select{height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);width:100%;font-size:16px}
-form .c{display:flex;align-items:center;gap:10px;height:44px}form input[type=checkbox]{width:22px;height:22px;accent-color:#8e1145}
+form .c{display:flex;align-items:center;gap:10px;height:44px}form input[type=checkbox]{width:22px;height:22px;accent-color:#8e1145;flex:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips .b[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-block:14px;border-bottom:2px solid var(--ink)}
 .bar h2{font-size:22px}
@@ -51,38 +45,48 @@ form .c{display:flex;align-items:center;gap:10px;height:44px}form input[type=che
 <main class="w">
 <form id="f">
   <label>Area<select id="area" name="area"><option value="">FiDi</option><option value="mission">Mission</option></select></label>
-  <label>Search<input id="q" name="q" type="search" placeholder="avocado, lentil"></label>
+  <label>Meal<select id="meal" name="meal"><option value="">Any</option><option value="lunch">Lunch</option><option value="dinner">Dinner</option></select></label>
   <label>Max calories<input id="max_kcal" name="max_kcal" type="number" min="0" step="50" inputmode="numeric" placeholder="Any"></label>
+  <label class="q">Search<input id="q" name="q" type="search" placeholder="avocado, lentil"></label>
+  <details id="more"><summary>More filters<span id="nf"></span></summary><div class="more">
   <label>Min protein, g<input id="min_protein" name="min_protein" type="number" min="0" step="5" inputmode="numeric" placeholder="Any"></label>
   <label>Min fiber, g<input id="min_fiber" name="min_fiber" type="number" min="0" inputmode="numeric" placeholder="Any"></label>
   <label>Max sodium, mg<input id="max_sodium" name="max_sodium" type="number" min="0" step="100" inputmode="numeric" placeholder="Any"></label>
   <label>Max price, $<input id="max_price" name="max_price" type="number" min="0" inputmode="numeric" placeholder="Any"></label>
   <label>Restaurant<select id="restaurant" name="restaurant"><option value="">All</option></select></label>
   <label>Cuisine<select id="cuisine" name="cuisine"><option value="">All</option></select></label>
-  <label>Meal<select id="meal" name="meal"><option value="">Lunch or dinner</option><option value="lunch">Lunch</option><option value="dinner">Dinner</option></select></label>
   <label>Blueprint fit<select id="tier" name="tier"><option value="">Match or close</option><option value="match">Match only</option><option value="close">Close only</option></select></label>
   <label>Sort<select id="sort" name="sort"><option value="">Fewest calories</option><option value="protein">Most protein</option><option value="density">Protein per calorie</option><option value="fiber">Most fiber</option><option value="sodium">Least sodium</option><option value="price">Lowest price</option><option value="miles">Nearest</option><option value="restaurant">Restaurant</option></select></label>
   <label class="c"><input id="confirmed" name="confirmed" type="checkbox" value="1">Options confirmed</label>
   <label class="c"><input id="estimated" name="estimated" type="checkbox" value="1">Include sushi and ceviche estimates</label>
+  <div class="chips" id="prot" role="group" aria-label="Protein"></div>
+  </div></details>
 </form>
-<div class="chips" id="prot" role="group" aria-label="Protein"></div>
 <div class="bar"><div><h2 id="count">Loading meals</h2><div id="url"></div></div><div class="chips"><button class="b" id="copy" type="button">Copy filter</button><button class="b" id="reset" type="button">Reset</button></div></div>
 <style>
 #list{list-style:none;margin:0;padding:0}
 #list li{border-bottom:1px solid var(--line)}
-summary{display:grid;grid-template-columns:92px minmax(0,1fr) 84px 300px;gap:4px 20px;padding:16px 0;cursor:pointer;align-items:center;list-style:none}
+#list summary{display:grid;grid-template-columns:92px minmax(0,1fr) 84px 300px;gap:4px 20px;padding:16px 0;cursor:pointer;align-items:center;list-style:none}
 summary::-webkit-details-marker{display:none}
 .k{font-size:34px;font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.k small{display:block;font-size:13px;font-weight:500;letter-spacing:0;color:var(--soft)}
 summary h3{font-size:18px;line-height:1.25}.s{color:var(--soft);font-size:15px}
 .m{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-variant-numeric:tabular-nums}.m div{font-weight:600}.m small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
 .mix{grid-column:1/-1;display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px}.mix i{display:block}
-.th{width:84px;height:84px;border-radius:12px;object-fit:cover;background:var(--field)}.nt .th{visibility:hidden}.big{width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin-bottom:12px}#draw .ph{width:calc(100% + 36px);height:150px;object-fit:cover;margin:-16px -18px 10px;border-radius:14px 14px 0 0}
+.th{width:84px;height:84px;border-radius:12px;object-fit:cover;background:var(--field)}.nt .th{visibility:hidden}
 .tag{color:var(--leaf);font-weight:600}
 .d{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px 32px;background:var(--field);border-radius:14px;padding:20px;margin-bottom:18px}
 .d h4{margin:0 0 4px;font-size:15px}.d p{margin-bottom:10px}.d ul{margin:0;padding-left:18px}.d .warn{font-weight:600}
 .d .chips a{display:inline-flex;align-items:center;text-decoration:none}
 footer{padding-block:32px 56px;color:var(--soft);max-width:75ch}footer p+p{margin-top:10px}
-@media(max-width:760px){summary{grid-template-columns:76px minmax(0,1fr) 72px;align-items:start}.th{width:72px;height:72px}.nt summary>div:nth-child(2){grid-column:2/-1}.nt .th{display:none}.m{grid-column:1/-1}}
+@media(max-width:760px){
+#list summary{grid-template-columns:76px minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;align-items:start}
+#list .th{grid-column:1;grid-row:1/3;width:76px;height:76px}#list summary>div:nth-child(2){grid-column:2;grid-row:1}
+.k{grid-column:3;grid-row:1;font-size:24px;text-align:right}.k small{font-size:12px}
+summary h3{font-size:16px}.s{font-size:14px}
+.m{grid-column:2/-1;grid-row:2;display:flex;flex-wrap:wrap;gap:0 12px;font-size:14px}.m small{display:inline;margin-left:4px}.m .fi,.mix{display:none}
+.nt .th{display:none}#list .nt summary{grid-template-columns:minmax(0,1fr) auto}#list .nt summary>div:nth-child(2){grid-column:1}.nt .k{grid-column:2}.nt .m{grid-column:1/-1}
+.d{padding:16px;gap:16px}.d .chips .b{flex:1;justify-content:center;text-align:center}
+}
 </style>
 <ul id="list">
 <li>DD-39: <b>230 kcal</b>, Goop Kitchen, Winter Squash &#38; Chicken Soup. Protein 13 g. Order: Winter Squash &#38; Chicken Soup &#62; standard. No add-ons. <a href="https://www.doordash.com/store/goop-kitchen-san-francisco-37827153/">DoorDash</a></li>
@@ -245,7 +249,6 @@ const {meals,restaurants,data_checked}=await res.json();
 // Claude-hosted pages drop query strings, so filters live in the hash there and in the query everywhere else.
 const hashOnly=/claude/.test(location.hostname);
 let f=parse(location.search);if(!Object.keys(f).length)f=fromHash(location.hash);
-const day=new Date();let roll=0;const seed=()=>`${day.getFullYear()}-${day.getMonth()}-${day.getDate()}-${roll}`;
 const live=meals.filter(m=>m.active),uniq=a=>[...new Map(a).entries()].sort((x,y)=>x[1]<y[1]?-1:1);
 for(const [id,key,name] of [['restaurant','restaurant_id','restaurant'],['cuisine','cuisine_id','cuisine']])
   $(id).insertAdjacentHTML('beforeend',uniq(live.map(m=>[m[key],m[name]])).map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join(''));
@@ -256,9 +259,9 @@ const off=restaurants.filter(r=>!r.active); $('off').textContent=(off.length?'Pa
 function mix(m){if(m.protein_g==null||m.carbs_g==null||m.fat_g==null)return'';const p=4*m.protein_g,c=4*m.carbs_g,t=9*m.fat_g,s=p+c+t;if(!s)return'';
   const w=x=>(100*x/s).toFixed(1);return `<div class="mix" role="img" aria-label="Calories: ${Math.round(w(p))}% protein, ${Math.round(w(c))}% carbs, ${Math.round(w(t))}% fat"><i style="width:${w(p)}%;background:var(--leaf)"></i><i style="width:${w(c)}%;background:var(--carb)"></i><i style="width:${w(t)}%;background:var(--fat)"></i></div>`}
 const pic=(m,c)=>m.photo?`<img class="${c}" src="${safe(m.photo.url)}" alt="${esc(m.name)}" loading="lazy" referrerpolicy="no-referrer">`:'';
-const row=m=>`<li id="m-${esc(m.id)}"${m.photo?'':' class="nt"'}><details><summary><div class="k">${n(m.kcal)}<small>${m.kcal_range?'kcal, est.':'kcal'}</small></div><div><h3>${esc(m.name)}</h3><div class="s">${esc(m.restaurant)}${m.price_usd!=null?' · $'+m.price_usd.toFixed(2):''}${m.miles!=null?' · '+m.miles+' mi':''}${m.tier==='match'?' · <span class="tag">Blueprint match</span>':''}${m.options_confirmed?'':' · options unconfirmed'}</div></div>${pic(m,'th')||'<span class="th"></span>'}
-<div class="m"><div>${n(m.protein_g,' g')}<small>Protein</small></div><div>${n(m.carbs_g,' g')}<small>Carbs</small></div><div>${n(m.fat_g,' g')}<small>Fat</small></div><div>${n(m.fiber_g,' g')}<small>Fiber</small></div>${mix(m)}</div></summary>
-<div class="d"><div><h4>Order exactly this</h4><p>${esc(m.dd_build)}</p>${m.options_confirmed?'':`<p class="warn">Check each option on DoorDash first. ${esc(m.options_note)}</p>`}<div class="chips"><a class="b" href="${safe(m.doordash_url)}" target="_blank" rel="noopener">Open on DoorDash</a><button class="b" type="button" data-copy="${esc(m.id)}">Copy order</button></div></div>
+const row=m=>`<li id="m-${esc(m.id)}"${m.photo?'':' class="nt"'}><details><summary><div class="k">${n(m.kcal)}<small>${m.kcal_range?'kcal, est.':'kcal'}</small></div><div><h3>${esc(m.name)}</h3><div class="s">${esc(m.restaurant)}${m.price_usd!=null?' · $'+m.price_usd.toFixed(2):''}${m.miles!=null?' · '+m.miles+' mi':''}${m.tier==='match'?' · <span class="tag">Blueprint match</span>':''}${m.options_confirmed?'':' · check options'}${m.photo?.similar?' · similar photo':''}</div></div>${pic(m,'th')||'<span class="th"></span>'}
+<div class="m"><div>${n(m.protein_g,' g')}<small>Protein</small></div><div>${n(m.carbs_g,' g')}<small>Carbs</small></div><div>${n(m.fat_g,' g')}<small>Fat</small></div><div class="fi">${n(m.fiber_g,' g')}<small>Fiber</small></div>${mix(m)}</div></summary>
+<div class="d"><div><h4>Order exactly this</h4><p>${esc(m.dd_build)}</p>${m.options_confirmed?'':`<p class="warn">Check each option on DoorDash first. ${esc(m.options_note)}</p>`}<div class="chips"><a class="b" href="${safe(m.doordash_url)}" target="_blank" rel="noopener">Open DoorDash</a><button class="b" type="button" data-copy="${esc(m.id)}">Copy order</button></div></div>
 <div><h4>Why it's here</h4>${m.photo?`<p class="s">${esc(m.photo.note||'')} <a href="${safe(m.photo.source)}" target="_blank" rel="noopener">Photo source</a></p>`:''}<p>${esc(m.fits)}${m.short?' '+esc(m.short):''}</p><p>Sodium ${n(m.sodium_mg,' mg')}, sugar ${n(m.sugar_g,' g')}, saturated fat ${n(m.sat_fat_g,' g')}.</p>${m.hours?`<p>${esc(m.store)}. ${esc(m.hours)}</p>`:`<p>${esc(m.store)}</p>`}</div>
 <div><h4>${m.kcal_range?`Estimate: ${m.kcal_range[0]} to ${m.kcal_range[1]} kcal`:m.evidence==='component-calc'?'Added up from published parts':'Published for this dish'}</h4>${m.estimate_method?`<p>${esc(m.estimate_method)}</p>`:''}${m.parts?`<ul>${m.parts.map(p=>`<li>${p.qty!==1?p.qty+' × ':''}${esc(p.name)}${p.serving?', '+esc(p.serving):''}: ${n(p.kcal)} kcal</li>`).join('')}</ul>`:''}<p>${m.sources.map(s=>`<a href="${safe(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a> (read ${esc(s.checked)})`).join('<br>')}</p>${m.notes?`<p class="s">${esc(m.notes)}</p>`:''}</div></div></details></li>`;
 
@@ -267,9 +270,8 @@ function show(){
   const on=(f.protein||'').split(',');document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',on.includes(b.dataset.p)));
   const out=apply(meals,f);$('count').textContent=`${out.length} of ${live.filter(m=>(f.estimated==='1'||m.evidence!=='estimated')&&(f.area!=='mission'||m.mission)).length} meals`;
   $('list').innerHTML=out.map(row).join('')||'<li style="padding:24px 0">Nothing fits all of these. Loosen a number or press Reset.</li>';
+  const nf=Object.keys(f).filter(k=>!['area','meal','max_kcal','q'].includes(k)).length;$('nf').textContent=nf?`(${nf} on)`:'';
   $('url').textContent=Object.keys(f).length?'?'+decodeURIComponent(new URLSearchParams(f)):'';
-  const {pick,limit,...g}=f;const d=apply(meals,{...g,pick:3,seed:seed()});
-  $('draw').innerHTML=d.map(m=>`<a href="#m-${esc(m.id)}" data-go="${esc(m.id)}">${pic(m,'ph')}<b>${n(m.kcal)} <small>kcal${m.protein_g!=null?', '+n(m.protein_g,' g protein'):''}</small></b><strong>${esc(m.name)}</strong><span>${esc(m.restaurant)}</span></a>`).join('');
 }
 function save(){const qs=new URLSearchParams(f).toString(),h=toHash(f);
   try{if(hashOnly){if(h)location.hash=h;else history.replaceState(null,'','#')}else history.replaceState(null,'',location.pathname+(qs?'?'+qs:''))}catch{} show()}
@@ -277,14 +279,13 @@ $('f').addEventListener('input',()=>{const k={...f};for(const e of $('f').elemen
 $('f').addEventListener('submit',e=>e.preventDefault());
 $('prot').addEventListener('click',e=>{const p=e.target.dataset.p;if(!p)return;const s=new Set((f.protein||'').split(',').filter(Boolean));s.has(p)?s.delete(p):s.add(p);if(s.size)f.protein=[...s].join(',');else delete f.protein;save()});
 $('reset').onclick=()=>{f={};$('f').reset();save()};
-$('again').onclick=()=>{roll++;show()};
 async function copy(b,t){const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy blocked'}setTimeout(()=>b.textContent=o,1500)}
 $('copy').onclick=e=>copy(e.target,'?'+decodeURIComponent(new URLSearchParams(f)));
-document.addEventListener('click',e=>{const c=e.target.closest('[data-copy]'),g=e.target.closest('[data-go]');
-  if(c){const x=meals.find(m=>m.id===c.dataset.copy),m=f.area==='mission'&&x.mission?{...x,...x.mission}:x;copy(c,`${m.restaurant} (${m.doordash_url})\n${m.dd_build}\n${m.kcal} kcal`)}
-  if(g){e.preventDefault();const li=$('m-'+g.dataset.go);if(li){li.querySelector('details').open=true;li.scrollIntoView({block:'center'})}}});
-document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG')return;i.closest('li')?.classList.add('nt');i.classList.contains('ph')?i.remove():i.removeAttribute('src')},true);
+document.addEventListener('click',e=>{const c=e.target.closest('[data-copy]');
+  if(c){const x=meals.find(m=>m.id===c.dataset.copy),m=f.area==='mission'&&x.mission?{...x,...x.mission}:x;copy(c,`${m.restaurant} (${m.doordash_url})\n${m.dd_build}\n${m.kcal} kcal`)}});
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG')return;i.closest('li')?.classList.add('nt');i.removeAttribute('src')},true);
 addEventListener('hashchange',()=>{if(location.hash.slice(1)===toHash(f))return;f=fromHash(location.hash);show()});
+const MAIN=['area','meal','max_kcal','q'];$('more').open=Object.keys(f).some(k=>!MAIN.includes(k));
 show();
 </script>
 </body>

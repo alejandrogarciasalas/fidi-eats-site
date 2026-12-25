@@ -4,7 +4,7 @@ export const NUM={max_kcal:['kcal',-1],min_kcal:['kcal',1],min_protein:['protein
   max_carbs:['carbs_g',-1],max_fat:['fat_g',-1],max_sat_fat:['sat_fat_g',-1],max_sugar:['sugar_g',-1],
   max_sodium:['sodium_mg',-1],max_price:['price_usd',-1],max_miles:['miles',-1]};
 export const LIST={restaurant:'restaurant_id',protein:'protein',cuisine:'cuisine_id',tier:'tier',id:'id'};
-export const OTHER=['meal','q','confirmed','unknown','sort','limit','pick','avoid','avoid_restaurant','seed'];
+export const OTHER=['meal','q','estimated','confirmed','unknown','sort','limit','pick','avoid','avoid_restaurant','seed'];
 export const KEYS=[...Object.keys(NUM),...Object.keys(LIST),...OTHER];
 export const SORTS={kcal:m=>m.kcal,'-kcal':m=>-m.kcal,protein:m=>-(m.protein_g??-1),density:m=>-((m.protein_g??0)/m.kcal),
   fiber:m=>-(m.fiber_g??-1),sodium:m=>m.sodium_mg??1e9,price:m=>m.price_usd??1e9,miles:m=>m.miles??1e9,restaurant:m=>m.restaurant};
@@ -28,6 +28,7 @@ export function fromHash(h){
 export function apply(meals,f){
   let out=meals.filter(m=>{
     if(m.active===false)return false;
+    if(m.evidence==='estimated'&&f.estimated!=='1')return false;
     for(const [k,[field,dir]] of Object.entries(NUM)){if(f[k]==null)continue; const lim=Number(f[k]); if(!Number.isFinite(lim))continue;
       const v=m[field]; if(v==null){if(f.unknown!=='1')return false} else if(dir<0?v>lim:v<lim)return false}
     for(const [k,field] of Object.entries(LIST))if(f[k]&&!csv(f[k]).includes(String(m[field]).toLowerCase()))return false;

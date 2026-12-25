@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>FiDi eats</title>
-<meta name="claude:search" content="A filterable board of DoorDash lunches and dinners near Salesforce Tower whose calories come from the restaurant's own published nutrition. Draw three varied picks, filter by calories, protein, sodium, restaurant or protein source, and copy the exact order. Beet-colored header with white rows. Also: healthy meal finder, calorie menu.">
+<title>Takeout</title>
+<meta name="claude:search" content="A filterable board of DoorDash lunches and dinners in San Francisco (FiDi and the Mission) whose calories come from the restaurant's own published nutrition. Draw three varied picks, filter by calories, protein, sodium, restaurant or protein source, and copy the exact order. Beet-colored header with white rows. Also: healthy meal finder, calorie menu.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap">
@@ -34,7 +34,7 @@ header h1{font-size:clamp(34px,5vw,50px);font-weight:800;line-height:1.05;letter
 #draw strong{font-size:18px;line-height:1.25}#draw span{color:#72596a}
 </style>
 <header><div class="w">
-  <div class="top"><div><h1>FiDi eats</h1><p id="lede">DoorDash lunches and dinners near Salesforce Tower, with calories from the restaurants' own published nutrition.</p></div>
+  <div class="top"><div><h1>Takeout</h1><p id="lede">DoorDash lunches and dinners in FiDi and the Mission, with calories from the restaurants' own published nutrition.</p></div>
   <button class="b" id="again" type="button">Draw three more</button></div>
   <div id="draw" aria-live="polite"></div>
 </div></header>
@@ -50,6 +50,7 @@ form .c{display:flex;align-items:center;gap:10px;height:44px}form input[type=che
 </style>
 <main class="w">
 <form id="f">
+  <label>Area<select id="area" name="area"><option value="">FiDi</option><option value="mission">Mission</option></select></label>
   <label>Search<input id="q" name="q" type="search" placeholder="avocado, lentil"></label>
   <label>Max calories<input id="max_kcal" name="max_kcal" type="number" min="0" step="50" inputmode="numeric" placeholder="Any"></label>
   <label>Min protein, g<input id="min_protein" name="min_protein" type="number" min="0" step="5" inputmode="numeric" placeholder="Any"></label>
@@ -233,7 +234,7 @@ footer{padding-block:32px 56px;color:var(--soft);max-width:75ch}footer p+p{margi
 <li>BPN-02: <b>960 kcal</b>, Sweetgreen, Jammy Sunday Chicken. Protein 40 g. Order: Jammy Sunday Chicken, quantity 1. All option groups are optional: select nothing (no removals, toppings, premiums, extra dressing, bread or sides). <a href="https://www.doordash.com/store/sweetgreen-san-francisco-65695/">DoorDash</a></li>
 <li>BPN-01: <b>965 kcal</b>, Sweetgreen, Wild Chicken Bello. Protein 39 g. Order: Wild Chicken Bello, quantity 1. All option groups are optional: select nothing (no removals, toppings, premiums, extra dressing, bread or sides). <a href="https://www.doordash.com/store/sweetgreen-san-francisco-65695/">DoorDash</a></li>
 </ul>
-<footer id="foot"><p>Calories are the restaurant's figures for a standard portion. A real serving varies, and special requests change the count. A dash means the restaurant doesn't publish that number.</p><p>“Match” and “close” compare a meal with the foods in Bryan Johnson's public protocol. They aren't his endorsement or medical advice.</p><p>Agents: read <a href="agents.md">agents.md</a> first. Plain files: <a href="meals.md">meals.md</a>, <a href="meals.json">meals.json</a>, <a href="lunch-under-600.md">lunch-under-600.md</a>, <a href="dinner-under-700.md">dinner-under-700.md</a>.</p><p id="off"></p></footer>
+<footer id="foot"><p>Calories are the restaurant's figures for a standard portion. A real serving varies, and special requests change the count. A dash means the restaurant doesn't publish that number.</p><p>“Match” and “close” compare a meal with the foods in Bryan Johnson's public protocol. They aren't his endorsement or medical advice.</p><p>Agents: read <a href="agents.md">agents.md</a> first. Plain files: <a href="meals.md">meals.md</a>, <a href="meals.json">meals.json</a>, <a href="lunch-under-600.md">lunch-under-600.md</a>, <a href="dinner-under-700.md">dinner-under-700.md</a>, <a href="mission-dinner-under-700.md">mission-dinner-under-700.md</a>.</p><p id="off"></p></footer>
 </main>
 <script type="module">
 import {apply,parse,toHash,fromHash,KEYS} from './filter.js';
@@ -264,7 +265,7 @@ const row=m=>`<li id="m-${esc(m.id)}"${m.photo?'':' class="nt"'}><details><summa
 function show(){
   for(const k of KEYS){const e=$(k);if(!e||!e.form)continue;if(e.type==='checkbox')e.checked=f[k]==='1';else if(document.activeElement!==e){e.value=f[k]??'';if(e.tagName==='SELECT'&&e.selectedIndex<0)e.value=''}}
   const on=(f.protein||'').split(',');document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',on.includes(b.dataset.p)));
-  const out=apply(meals,f);$('count').textContent=`${out.length} of ${live.filter(m=>f.estimated==='1'||m.evidence!=='estimated').length} meals`;
+  const out=apply(meals,f);$('count').textContent=`${out.length} of ${live.filter(m=>(f.estimated==='1'||m.evidence!=='estimated')&&(f.area!=='mission'||m.mission)).length} meals`;
   $('list').innerHTML=out.map(row).join('')||'<li style="padding:24px 0">Nothing fits all of these. Loosen a number or press Reset.</li>';
   $('url').textContent=Object.keys(f).length?'?'+decodeURIComponent(new URLSearchParams(f)):'';
   const {pick,limit,...g}=f;const d=apply(meals,{...g,pick:3,seed:seed()});
@@ -280,7 +281,7 @@ $('again').onclick=()=>{roll++;show()};
 async function copy(b,t){const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy blocked'}setTimeout(()=>b.textContent=o,1500)}
 $('copy').onclick=e=>copy(e.target,'?'+decodeURIComponent(new URLSearchParams(f)));
 document.addEventListener('click',e=>{const c=e.target.closest('[data-copy]'),g=e.target.closest('[data-go]');
-  if(c){const m=meals.find(m=>m.id===c.dataset.copy);copy(c,`${m.restaurant} (${m.doordash_url})\n${m.dd_build}\n${m.kcal} kcal`)}
+  if(c){const x=meals.find(m=>m.id===c.dataset.copy),m=f.area==='mission'&&x.mission?{...x,...x.mission}:x;copy(c,`${m.restaurant} (${m.doordash_url})\n${m.dd_build}\n${m.kcal} kcal`)}
   if(g){e.preventDefault();const li=$('m-'+g.dataset.go);if(li){li.querySelector('details').open=true;li.scrollIntoView({block:'center'})}}});
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG')return;i.closest('li')?.classList.add('nt');i.classList.contains('ph')?i.remove():i.removeAttribute('src')},true);
 addEventListener('hashchange',()=>{if(location.hash.slice(1)===toHash(f))return;f=fromHash(location.hash);show()});

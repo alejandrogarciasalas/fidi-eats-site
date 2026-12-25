@@ -1,4 +1,4 @@
-# Lunch at or under 800 kcal
+# Lunch at or under 800 kcal, near Salesforce Tower
 
 Rules: use calories exactly as written, never estimate, order exactly as described. Full rules: agents.md
 

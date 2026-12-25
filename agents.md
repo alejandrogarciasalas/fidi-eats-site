@@ -6,7 +6,7 @@ DoorDash meals near Salesforce Tower, San Francisco. Every calorie figure is pub
 - `lunch-under-600.md`, `dinner-under-700.md` and so on: meals at or under that many calories, with the exact order and DoorDash link. Available for lunch and dinner at 500, 600, 700, 800 and 900.
 - `meals.md`: every meal in one table.
 - `meals.json`: all data, including sources. Skip meals where `active` is false.
-- `estimated.md`: sushi with estimated calories. Use it only if the person asked for estimates.
+- `estimated.md`: sushi and ceviche with estimated calories. Use it only if the person asked for estimates.
 - `restaurants/<restaurant>.md`: one restaurant.
 
 If you can run JavaScript, the home page takes filters in the URL, for example `./?meal=lunch&max_kcal=700&min_protein=30&protein=chicken,seafood&confirmed=1`.
